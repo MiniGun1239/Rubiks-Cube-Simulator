@@ -5,7 +5,6 @@ use kiss3d::glamx::{Vec2, Vec3};
 use kiss3d::light::Light;
 use kiss3d::prelude::Font;
 use kiss3d::scene::SceneNode3d;
-use kiss3d::text::TextRenderer;
 use kiss3d::window::Window;
 
 pub(crate) async fn make_cube() {
