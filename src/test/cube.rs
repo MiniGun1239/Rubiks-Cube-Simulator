@@ -72,6 +72,63 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress() {
                         moves.push("R".to_string());
                     }
                 }
+                WindowEvent::Key(Key::L, Action::Press, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("Left CounterClockwise");
+                        moves.push("L'".to_string());
+                    } else {
+                        println!("Left Clockwise");
+                        moves.push("L".to_string());
+                    }
+                }
+                WindowEvent::Key(Key::U, Action::Release, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("Up CounterClockwise");
+                        moves.push("U'".to_string());
+                    } else {
+                        println!("Up Clockwise");
+                        moves.push("U".to_string());
+                    }
+                }
+                WindowEvent::Key(Key::D, Action::Press, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("Down CounterClockwise");
+                        moves.push("D'".to_string());
+                    } else {
+                        println!("Down Clockwise");
+                        moves.push("D".to_string());
+                    }
+                },
+                WindowEvent::Key(Key::F, Action::Press, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("Front CounterClockwise");
+                        moves.push("F'".to_string());
+                    } else {
+                        println!("Front Clockwise");
+                        moves.push("F".to_string());
+                    }
+                },
+                WindowEvent::Key(Key::B, Action::Release, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("Back CounterClockwise");
+                        moves.push("B'".to_string());
+                    } else {
+                        println!("Back Clockwise");
+                        moves.push("B".to_string());
+                    }
+                },
+
+                WindowEvent::Key(Key::Back, Action::Press, _) => {
+                    println!("Undo-ing {}", moves.last().cloned().unwrap());
+                    moves.pop();
+                },
+                WindowEvent::Key(Key::Escape, Action::Release, _) => {
+                    for mv in moves.iter() {
+                        print!("{mv} ");
+                    }
+                    println!();
+                    breaking = true;
+                }
                 _ => {}
             }
         }
