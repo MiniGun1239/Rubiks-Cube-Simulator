@@ -24,22 +24,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress() {
     let _font_tff = include_bytes!("../assets/JetBrainsMono-Bold.ttf");
     let font: Arc<Font> = Arc::new(Font::from_bytes(_font_tff).expect("Font loading error"));
 
-    let mut moves: Vec<String> = vec![
-        "R".to_string(),
-        "U".to_string(),
-        "R'".to_string(),
-        "U'".to_string(),
-        "R'".to_string(),
-        "F".to_string(),
-        "R2".to_string(),
-        "U'".to_string(),
-        "R'".to_string(),
-        "U'".to_string(),
-        "R".to_string(),
-        "U'".to_string(),
-        "R'".to_string(),
-        "F'".to_string(),
-    ];
+    let mut moves: Vec<String> = Vec::new();
 
     let start_x = 16.0;
     let start_y = 16.0;
