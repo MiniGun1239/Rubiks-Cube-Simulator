@@ -1,9 +1,10 @@
 use std::sync::Arc;
 use kiss3d::camera::OrbitCamera3d;
 use kiss3d::color::{RED, WHITE};
+use kiss3d::event::{Action, Key, Modifiers, WindowEvent};
 use kiss3d::glamx::{Vec2, Vec3};
 use kiss3d::light::Light;
-use kiss3d::prelude::Font;
+use kiss3d::text::Font;
 use kiss3d::scene::SceneNode3d;
 use kiss3d::window::Window;
 
