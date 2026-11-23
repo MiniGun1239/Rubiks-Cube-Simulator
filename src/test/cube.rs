@@ -58,6 +58,8 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress() {
             );
         }
 
+        let mut breaking: bool = false;
+
         for event in window.events().iter() {
             match event.value {
                 WindowEvent::Key(Key::Space, Action::Press, _) | WindowEvent::Key(Key::RShift, Action::Press, _) => {
