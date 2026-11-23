@@ -23,7 +23,7 @@ pub(crate) async fn make_cube() {
     let _font_tff = include_bytes!("../assets/JetBrainsMono-Bold.ttf");
     let font: Arc<Font> = Arc::new(Font::from_bytes(_font_tff).expect("Font loading error"));
 
-    let moves: Vec<String> = vec![
+    let mut moves: Vec<String> = vec![
         "R".to_string(),
         "U".to_string(),
         "R'".to_string(),
