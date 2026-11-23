@@ -56,5 +56,23 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress() {
                 WHITE,
             );
         }
+
+        for event in window.events().iter() {
+            match event.value {
+                WindowEvent::Key(Key::Space, Action::Press, _) | WindowEvent::Key(Key::RShift, Action::Press, _) => {
+                    println!("Space Pressed");
+                },
+                WindowEvent::Key(Key::R, Action::Release, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("Right CounterClockwise");
+                        moves.push("R'".to_string());
+                    } else {
+                        println!("Right Clockwise");
+                        moves.push("R".to_string());
+                    }
+                }
+                _ => {}
+            }
+        }
     }
 }
