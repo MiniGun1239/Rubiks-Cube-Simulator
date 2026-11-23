@@ -120,12 +120,18 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress() {
             }
         }
 
-        if moves[moves.len() - 1] == moves[moves.len() - 2] {
-            moves.pop();
-            let mut notation: String = moves.last().cloned().unwrap();
-            notation.push_str("2");
-            let length = moves.len();
-            moves[length - 1] = notation;
+        let moves_len = moves.len();
+
+        if moves_len >= 2 {
+            if moves[moves_len - 1] == moves[moves_len - 2] {
+                moves.pop();
+                let mut notation: String = moves.last().cloned().unwrap();
+                notation.push_str("2");
+                let length = moves.len();
+                moves[length - 1] = notation;
+
+                // todo: ADD 4 move recognition
+            }
         }
 
         if breaking {
