@@ -1,5 +1,5 @@
 use kiss3d::camera::OrbitCamera3d;
-use kiss3d::color::{RED, WHITE};
+use kiss3d::color::{RED, WHITE, GREEN, BLUE, YELLOW, ORANGE};
 use kiss3d::event::{Action, Key, Modifiers, WindowEvent};
 use kiss3d::glamx::{Vec2, Vec3};
 use kiss3d::light::Light;
