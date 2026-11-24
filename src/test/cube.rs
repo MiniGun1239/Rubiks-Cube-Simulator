@@ -139,8 +139,10 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                 }
 
                 WindowEvent::Key(Key::Back, Action::Press, _) => {
-                    println!("Undo-ing {}", moves.last().cloned().unwrap());
-                    moves.pop();
+                    if moves.len() > 0 {
+                        println!("Undo-ing {}", moves.last().cloned().unwrap());
+                        moves.pop();
+                    }
                 },
                 WindowEvent::Key(Key::Escape, Action::Release, _) => {
                     for mv in moves.iter() {
