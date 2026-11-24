@@ -105,6 +105,34 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                     }
                 },
 
+                WindowEvent::Key(Key::M, Action::Press, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("M Slice CounterClockwise");
+                        moves.push("M'".to_string());
+                    } else {
+                        println!("M Slice Clockwise");
+                        moves.push("M".to_string());
+                    }
+                },
+                WindowEvent::Key(Key::S, Action::Release, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("S Slice CounterClockwise");
+                        moves.push("S'".to_string());
+                    } else {
+                        println!("S Slice Clockwise");
+                        moves.push("S".to_string());
+                    }
+                },
+                WindowEvent::Key(Key::E, Action::Press, modifiers) => {
+                    if modifiers.contains(Modifiers::Shift) {
+                        println!("E Slice CounterClockwise");
+                        moves.push("E'".to_string());
+                    } else {
+                        println!("E Slice Clockwise");
+                        moves.push("E".to_string());
+                    }
+                }
+
                 WindowEvent::Key(Key::Back, Action::Press, _) => {
                     println!("Undo-ing {}", moves.last().cloned().unwrap());
                     moves.pop();
