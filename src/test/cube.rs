@@ -152,13 +152,19 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
 
         if moves_len >= 2 {
             if moves[moves_len - 1] == moves[moves_len - 2] {
-                moves.pop();
-                let mut notation: String = moves.last().cloned().unwrap();
-                notation.push_str("2");
-                let length = moves.len();
-                moves[length - 1] = notation;
+                if moves.last().cloned().unwrap().ends_with('2') {
+                    moves.pop();
+                    moves.pop();
+                } else {
+                    moves.pop();
+                    let mut notation: String = moves.last().cloned().unwrap();
+                    let length = moves.len();
 
-                // todo: ADD 4 move recognition
+                    notation.truncate(1);
+                    notation.push_str("2");
+
+                    moves[length - 1] = notation;
+                }
             }
         }
 
