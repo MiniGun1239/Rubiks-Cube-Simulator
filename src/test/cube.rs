@@ -1,14 +1,12 @@
-use std::f32::consts::{FRAC_PI_2, PI};
 use kiss3d::camera::OrbitCamera3d;
-use kiss3d::color::{RED, WHITE, GREEN, BLUE, YELLOW, ORANGE};
+use kiss3d::color::{RED, WHITE};
 use kiss3d::event::{Action, Key, Modifiers, WindowEvent};
-use kiss3d::glamx::{Quat, Vec2, Vec3};
+use kiss3d::glamx::{Vec2, Vec3};
 use kiss3d::light::Light;
 use kiss3d::scene::SceneNode3d;
 use kiss3d::text::Font;
 use kiss3d::window::Window;
 use std::sync::Arc;
-use std::time::Instant;
 
 pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_display_new_notation() {
     let mut window: Window = Window::new("Cube").await;
@@ -22,19 +20,6 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
 
     let mut cube = scene.add_cube(1.0, 1.0, 1.0);
     cube.set_color(RED);
-
-    let x_axis = Vec3::new(1.0, 0.0, 0.0);
-    let y_axis = Vec3::new(0.0, 1.0, 0.0);
-    let z_axis = Vec3::new(0.0, 0.0, 1.0);
-
-    let rot_up = Quat::from_axis_angle(x_axis, FRAC_PI_2);
-    let rot_down = Quat::from_axis_angle(x_axis, FRAC_PI_2);
-
-    let start_rotation = Quat::IDENTITY;
-    let mut previous_rotation = start_rotation;
-
-    let start_time = Instant::now();
-    let duration = 0.5;
 
     let mut moves: Vec<String> = Vec::new();
 
@@ -65,11 +50,6 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
         }
 
         for event in window.events().iter() {
-            let elapsed = start_time.elapsed().as_secs_f32();
-            let t = (elapsed / duration).clamp(0.0, 1.0);
-
-            let smooth = 0.25;
-
             match event.value {
                 WindowEvent::Key(Key::R, Action::Release, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
@@ -78,12 +58,6 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                     } else {
                         println!("Right Clockwise");
                         moves.push("R".to_string());
-
-                        let current_rotation = start_rotation.slerp(rot_up, smooth);
-                        let change = current_rotation * previous_rotation.inverse();
-
-                        cube.append_rotation(change);
-                        previous_rotation = current_rotation;
                     }
                 }
                 WindowEvent::Key(Key::L, Action::Press, modifiers) => {
