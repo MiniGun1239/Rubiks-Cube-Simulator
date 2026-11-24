@@ -153,7 +153,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
 
         let moves_len = moves.len();
 
-        // TODO: change this to like: side: R, verbose: Right, moves: [-4, 4]
+        // TODO: change this to a struct or data struct like: side: R, verbose: Right, moves: [-4, 4]
         if moves_len >= 2 {
             if moves[moves_len - 1] == moves[moves_len - 2] {
                 if moves.last().cloned().unwrap().ends_with('2') {
