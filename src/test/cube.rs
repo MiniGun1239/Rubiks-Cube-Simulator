@@ -8,6 +8,7 @@ use kiss3d::text::Font;
 use kiss3d::window::Window;
 use std::sync::Arc;
 
+
 pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_display_new_notation() {
     let mut window: Window = Window::new("Cube").await;
     let mut camera: OrbitCamera3d = OrbitCamera3d::default();
