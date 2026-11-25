@@ -69,6 +69,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                         moves.push("L".to_string());
                     }
                 }
+
                 WindowEvent::Key(Key::U, Action::Release, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
                         println!("Up CounterClockwise");
@@ -77,7 +78,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                         println!("Up Clockwise");
                         moves.push("U".to_string());
                     }
-                }
+                },
                 WindowEvent::Key(Key::D, Action::Press, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
                         println!("Down CounterClockwise");
@@ -87,6 +88,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                         moves.push("D".to_string());
                     }
                 },
+
                 WindowEvent::Key(Key::F, Action::Press, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
                         println!("Front CounterClockwise");
@@ -106,33 +108,35 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                     }
                 },
 
+
                 WindowEvent::Key(Key::M, Action::Press, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
-                        println!("M Slice CounterClockwise");
+                        println!("Middle Slice Follow R");
                         moves.push("M'".to_string());
                     } else {
-                        println!("M Slice Clockwise");
+                        println!("Middle Slice Follow L");
                         moves.push("M".to_string());
                     }
                 },
                 WindowEvent::Key(Key::S, Action::Release, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
-                        println!("S Slice CounterClockwise");
+                        println!("Standing Slice Follow B");
                         moves.push("S'".to_string());
                     } else {
-                        println!("S Slice Clockwise");
+                        println!("Standing Slice Follow F");
                         moves.push("S".to_string());
                     }
                 },
                 WindowEvent::Key(Key::E, Action::Press, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
-                        println!("E Slice CounterClockwise");
+                        println!("Equator Slice Follow U");
                         moves.push("E'".to_string());
                     } else {
-                        println!("E Slice Clockwise");
+                        println!("Equator Slice Follow D");
                         moves.push("E".to_string());
                     }
-                }
+                },
+
 
                 WindowEvent::Key(Key::Back, Action::Press, _) => {
                     if moves.len() > 0 {
@@ -155,6 +159,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
 
         // TODO: change this to a struct or data struct like: side: R, verbose: Right, moves: [-4, 4]
         if moves_len >= 2 {
+            // TODO: there is a way to make this better
             if moves[moves_len - 1] == moves[moves_len - 2] {
                 if moves.last().cloned().unwrap().ends_with('2') {
                     moves.pop();
