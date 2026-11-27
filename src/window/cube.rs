@@ -9,11 +9,11 @@ use kiss3d::window::Window;
 use std::sync::Arc;
 
 pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_display_new_notation() {
-    /*let mut window: Window = Window::new("Cube").await;
+    let mut window: Window = Window::new("Cube").await;
     let mut camera: OrbitCamera3d = OrbitCamera3d::default();
     let mut scene: SceneNode3d = SceneNode3d::empty()
         .add_light(Light::point(100.0))
-        .set_position(Vec3::new(2.0, 2.0, 2.0));*/
+        .set_position(Vec3::new(2.0, 2.0, 2.0));
 
 
     /*let mut cube = scene.add_cube(1.0, 1.0, 1.0);
