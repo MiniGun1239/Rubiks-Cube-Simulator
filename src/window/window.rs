@@ -165,7 +165,7 @@ pub(crate) fn check_for_moves(
 pub(crate) fn handle_multiple_moves(moves: &mut Vec<String>) {
     let moves_len = moves.len();
 
-    if moves_len > 2 {
+    if moves_len >= 2 {
         if moves[moves_len - 1] == moves[moves_len - 2] {
             if moves.last().clone().unwrap().ends_with('2') {
                 moves.pop();
