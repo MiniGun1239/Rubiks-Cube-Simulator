@@ -49,7 +49,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
             }
         }
 
-        for event in window.events().iter() {
+        /*for event in window.events().iter() {
             match event.value {
                 WindowEvent::Key(Key::R, Action::Press, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
