@@ -153,7 +153,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
                 }
                 _ => {}
             }
-        }
+        }*/
 
         let moves_len = moves.len();
 
