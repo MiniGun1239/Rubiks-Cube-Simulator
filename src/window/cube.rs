@@ -34,7 +34,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
     while window.render_3d(&mut scene, &mut camera).await {
         let mut breaking: bool = false;
 
-        for (i, line) in moves.iter().enumerate() {
+        /*for (i, line) in moves.iter().enumerate() {
             let y = start_y + (i as f32) * line_height;
             window.draw_text(
                 line,
