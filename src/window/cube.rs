@@ -26,7 +26,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
     let line_height: f32 = 28.0;*/
 
     while window.render_3d(&mut scene, &mut camera).await {
-        let mut breaking: bool = false;
+        let breaking: bool = false;
 
         /*for (i, line) in moves.iter().enumerate() {
             let y = start_y + (i as f32) * line_height;
