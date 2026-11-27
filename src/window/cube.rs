@@ -26,7 +26,7 @@ pub(crate) async fn make_cube_and_show_text_and_check_for_some_keypress_and_disp
     let _font_tff = include_bytes!("../../assets/fonts/JetBrainsMono-Bold.ttf");
     let font: Arc<Font> = Arc::new(Font::from_bytes(_font_tff).expect("Font loading error"));
 
-    let start_x: f32 = 16.0;
+    /*let start_x: f32 = 16.0;
     let start_y: f32 = 16.0;
     let font_size: f32 = 24.0;
     let line_height: f32 = 28.0;
