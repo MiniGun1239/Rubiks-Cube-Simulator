@@ -1,4 +1,4 @@
-use kiss3d::color::{BLACK, RED, WHITE};
+use kiss3d::color::{BLACK, BLUE, BROWN, DARK_ORANGE, GREEN, ORANGE, ORANGE_RED, RED, WHITE, YELLOW};
 use kiss3d::prelude::{Font, Light, OrbitCamera3d, SceneNode3d, Vec2, Vec3, Window};
 use std::sync::Arc;
 use crate::window::events;
@@ -8,7 +8,7 @@ pub(crate) async fn get_window() -> Window {
 }
 
 pub(crate) fn get_camera() -> OrbitCamera3d {
-    OrbitCamera3d::default()
+    OrbitCamera3d::new(Vec3::new(2.5, 2.0, 3.5), Vec3::new(0.0, 0.0, 0.0))
 }
 
 pub(crate) fn get_scene() -> SceneNode3d {
@@ -24,7 +24,8 @@ pub(crate) fn get_scene() -> SceneNode3d {
 pub(crate) fn get_cube(scene: &mut SceneNode3d) -> SceneNode3d {
     scene
         .add_cube(1.0, 1.0, 1.0)
-        .set_color(RED)
+        .set_position(Vec3::new(0.0, 0.0, 0.0))
+        .set_color(BLACK)
 }
 
 
@@ -66,7 +67,9 @@ pub(crate) fn render_notation(
     }
 }
 
-pub(crate) fn handle_multiple_moves(moves: &mut Vec<String>) {
+pub(crate) fn handle_multiple_moves(
+    moves: &mut Vec<String>
+) {
     let moves_len = moves.len();
 
     if moves_len >= 2 {
@@ -113,12 +116,43 @@ pub(crate) async fn start_loop() {
     let mut camera: OrbitCamera3d = get_camera();
 
     let mut cube: SceneNode3d = get_cube(&mut scene);
-    color_cube(&mut cube);
+    let mut colored_cube = color_cube(&mut cube);
 
     main_loop(&mut window, &mut scene, &mut camera).await;
 }
 
-fn color_cube(_cube: &mut SceneNode3d) {
-    // TODO: Do THIS
+fn color_cube(cube: &mut SceneNode3d) -> SceneNode3d {
+    let mut cube_group = cube.add_group();
+    let half = 0.5;
+    let thickness = 0.01;
+
+    let _right = cube_group
+        .add_cube(thickness, 1.0, 1.0)
+        .set_position(Vec3::new(half, 0.0, 0.0))
+        .set_color(RED);
+    let _left = cube_group
+        .add_cube(thickness, 1.0, 1.0)
+        .set_position(Vec3::new(-half, 0.0, 0.0))
+        .set_color(ORANGE_RED);
+
+    let _top = cube_group
+        .add_cube(1.0, thickness, 1.0)
+        .set_position(Vec3::new(0.0, half, 0.0))
+        .set_color(WHITE);
+    let _bottom = cube_group
+        .add_cube(1.0, thickness, 1.0)
+        .set_position(Vec3::new(0.0, -half, 0.0))
+        .set_color(YELLOW);
+
+    let _front = cube_group
+        .add_cube(1.0, 1.0, thickness)
+        .set_position(Vec3::new(0.0, 0.0, half))
+        .set_color(GREEN);
+    let _back = cube_group
+        .add_cube(1.0, 1.0, thickness)
+        .set_position(Vec3::new(0.0, 0.0, -half))
+        .set_color(BLUE);
+
+    cube_group
 }
 
