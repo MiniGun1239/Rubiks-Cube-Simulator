@@ -1,17 +1,11 @@
-use kiss3d::color::{BLACK, BLUE, BROWN, DARK_ORANGE, GREEN, ORANGE, ORANGE_RED, RED, WHITE, YELLOW};
+use crate::window::{camera, events};
+use kiss3d::color::{BLACK, BLUE, GREEN, ORANGE_RED, RED, WHITE, YELLOW};
 use kiss3d::prelude::{Font, Light, OrbitCamera3d, SceneNode3d, Vec2, Vec3, Window};
 use std::sync::Arc;
-use crate::window::events;
-
-const PIVOT: Vec3 = Vec3::new(0.0, 0.0, 0.0);
-const EYE: Vec3 = Vec3::new(3.0, 3.0, 3.0);
+use kiss3d::camera::Camera3d;
 
 pub(crate) async fn get_window() -> Window {
     Window::new("3x3 Cube").await
-}
-
-pub(crate) fn get_camera() -> OrbitCamera3d {
-    OrbitCamera3d::new(EYE, PIVOT)
 }
 
 pub(crate) fn get_scene() -> SceneNode3d {
@@ -103,6 +97,9 @@ pub(crate) async fn main_loop(
 
     while window.render_3d(scene, camera).await {
         let breaking: bool;
+
+        camera.look_at(camera.eye(), camera::PIVOT);
+
         render_notation(window, &mut moves);
         breaking = events::check(window, &mut moves);
         handle_multiple_moves(&mut moves);
@@ -117,7 +114,7 @@ pub(crate) async fn start_loop() {
     let mut window: Window = get_window().await;
     let mut scene: SceneNode3d = get_scene();
 
-    let mut camera: OrbitCamera3d = get_camera();
+    let mut camera: OrbitCamera3d = camera::get_camera();
 
     let mut cube: SceneNode3d = get_cube(&mut scene);
     let mut colored_cube = color_cube(&mut cube);
