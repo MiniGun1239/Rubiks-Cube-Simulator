@@ -3,12 +3,15 @@ use kiss3d::prelude::{Font, Light, OrbitCamera3d, SceneNode3d, Vec2, Vec3, Windo
 use std::sync::Arc;
 use crate::window::events;
 
+const PIVOT: Vec3 = Vec3::new(0.0, 0.0, 0.0);
+const EYE: Vec3 = Vec3::new(3.0, 3.0, 3.0);
+
 pub(crate) async fn get_window() -> Window {
     Window::new("3x3 Cube").await
 }
 
 pub(crate) fn get_camera() -> OrbitCamera3d {
-    OrbitCamera3d::new(Vec3::new(2.5, 2.0, 3.5), Vec3::new(0.0, 0.0, 0.0))
+    OrbitCamera3d::new(EYE, PIVOT)
 }
 
 pub(crate) fn get_scene() -> SceneNode3d {
@@ -113,10 +116,15 @@ pub(crate) async fn main_loop(
 pub(crate) async fn start_loop() {
     let mut window: Window = get_window().await;
     let mut scene: SceneNode3d = get_scene();
+
     let mut camera: OrbitCamera3d = get_camera();
 
     let mut cube: SceneNode3d = get_cube(&mut scene);
     let mut colored_cube = color_cube(&mut cube);
+
+    let window_width = window.width();
+    let window_height = window.height();
+    println!("{}x{}", window_width, window_height);
 
     main_loop(&mut window, &mut scene, &mut camera).await;
 }
