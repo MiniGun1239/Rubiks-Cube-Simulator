@@ -1,6 +1,6 @@
 use crate::app::{camera, cube, events, text};
-use kiss3d::prelude::{Font, Light, OrbitCamera3d, SceneNode3d, Vec2, Vec3, Window};
 use kiss3d::camera::Camera3d;
+use kiss3d::prelude::{Light, OrbitCamera3d, SceneNode3d, Vec3, Window};
 
 pub(crate) async fn get_window() -> Window {
     Window::new("3x3 Cube").await

@@ -1,7 +1,7 @@
-use std::sync::Arc;
 use kiss3d::color::WHITE;
 use kiss3d::glamx::Vec2;
 use kiss3d::prelude::{Font, Window};
+use std::sync::Arc;
 
 
 pub(crate) fn get_font() -> Font {
