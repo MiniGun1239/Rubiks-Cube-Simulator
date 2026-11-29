@@ -1,7 +1,5 @@
-use crate::window::{camera, cube, events};
-use kiss3d::color::{BLACK, BLUE, GREEN, ORANGE_RED, RED, WHITE, YELLOW};
+use crate::window::{camera, cube, events, text};
 use kiss3d::prelude::{Font, Light, OrbitCamera3d, SceneNode3d, Vec2, Vec3, Window};
-use std::sync::Arc;
 use kiss3d::camera::Camera3d;
 
 pub(crate) async fn get_window() -> Window {
@@ -18,68 +16,6 @@ pub(crate) fn get_scene() -> SceneNode3d {
         )
 }
 
-/// (start_x, start_y, font_size, line_height)
-pub(crate) fn prep_text() -> (f32, f32, f32, f32) {
-    let start_x: f32 = 16.0;
-    let start_y: f32 = 16.0;
-    let font_size:f32 = 24.0;
-    let line_height: f32 = 28.0;
-
-    (start_x, start_y, font_size, line_height)
-}
-
-pub(crate) fn get_font() -> Font {
-    let _font_ttf = include_bytes!("../../assets/fonts/JetBrainsMono-Bold.ttf");
-
-    Font::from_bytes(_font_ttf).expect("Font loading error")
-}
-
-pub(crate) fn render_notation(
-    window: &mut Window,
-    moves: &mut Vec<String>
-) {
-    let (start_x, start_y, font_size, line_height): (f32, f32, f32, f32) = prep_text();
-
-    for (i, line) in moves.iter().enumerate() {
-        let y = start_y + (i as f32 * line_height);
-        window.draw_text(
-            line,
-            Vec2::new(start_x, y),
-            font_size,
-            &Arc::new(get_font()),
-            WHITE
-        );
-
-        if line.len() > 1 {
-            // need to do this to work out horizontal shi
-        }
-    }
-}
-
-pub(crate) fn handle_multiple_moves(
-    moves: &mut Vec<String>
-) {
-    let moves_len = moves.len();
-
-    if moves_len >= 2 {
-        if moves[moves_len - 1] == moves[moves_len - 2] {
-            if moves.last().clone().unwrap().ends_with('2') {
-                moves.pop();
-                moves.pop();
-            } else {
-                moves.pop();
-                let mut notation: String = moves[moves.len() - 1].clone();
-                let length = moves.len();
-
-                notation.truncate(1);
-                notation.push('2');
-
-                moves[length - 1] = notation;
-            }
-        }
-    }
-}
-
 pub(crate) async fn main_loop(
     window: &mut Window,
     scene: &mut SceneNode3d,
@@ -92,9 +28,9 @@ pub(crate) async fn main_loop(
 
         camera.look_at(camera.eye(), camera::PIVOT);
 
-        render_notation(window, &mut moves);
+        text::render_notation(window, &mut moves);
         breaking = events::check(window, &mut moves);
-        handle_multiple_moves(&mut moves);
+        text::handle_multiple_moves(&mut moves);
 
         if breaking {
             break;
@@ -106,9 +42,9 @@ pub(crate) async fn start_loop() {
     let mut window: Window = get_window().await;
     let mut scene: SceneNode3d = get_scene();
 
-    let mut camera: OrbitCamera3d = camera::get_camera();
+    let mut camera: OrbitCamera3d = camera::get();
 
-    let mut cube: SceneNode3d = cube::get_cube(&mut scene);
+    let mut cube: SceneNode3d = cube::get(&mut scene);
     let mut colored_cube = cube::color_cube(&mut cube);
 
     let window_width = window.width();

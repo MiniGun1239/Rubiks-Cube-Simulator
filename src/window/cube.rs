@@ -3,7 +3,7 @@ use kiss3d::glamx::Vec3;
 use kiss3d::prelude::SceneNode3d;
 
 
-pub(crate) fn get_cube(scene: &mut SceneNode3d) -> SceneNode3d {
+pub(crate) fn get(scene: &mut SceneNode3d) -> SceneNode3d {
     scene
         .add_cube(1.0, 1.0, 1.0)
         .set_position(Vec3::new(0.0, 0.0, 0.0))
