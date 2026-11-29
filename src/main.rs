@@ -1,6 +1,6 @@
-use crate::window::window::start_loop;
+use crate::app::window::start_loop;
 
-pub mod window;
+pub mod app;
 
 #[tokio::main]
 async fn main() {

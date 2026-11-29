@@ -1,4 +1,4 @@
-use crate::window::{camera, cube, events, text};
+use crate::app::{camera, cube, events, text};
 use kiss3d::prelude::{Font, Light, OrbitCamera3d, SceneNode3d, Vec2, Vec3, Window};
 use kiss3d::camera::Camera3d;
 

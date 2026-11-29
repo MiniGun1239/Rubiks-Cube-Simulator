@@ -30,7 +30,7 @@ pub(crate) async fn _make_cube_and_show_text_and_check_for_some_keypress_and_dis
 
         /*for (i, line) in moves.iter().enumerate() {
             let y = start_y + (i as f32) * line_height;
-            window.draw_text(
+            app.draw_text(
                 line,
                 Vec2::new(start_x, y),
                 font_size,
@@ -43,7 +43,7 @@ pub(crate) async fn _make_cube_and_show_text_and_check_for_some_keypress_and_dis
             }
         }*/
 
-        /*for event in window.events().iter() {
+        /*for event in app.events().iter() {
             match event.value {
                 WindowEvent::Key(Key::R, Action::Press, modifiers) => {
                     if modifiers.contains(Modifiers::Shift) {
