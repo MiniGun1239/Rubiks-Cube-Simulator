@@ -9,7 +9,7 @@ pub(crate) fn check (
     for event in window.events().iter() {
         breaking = false;
         handle_moves(&event, moves);
-        if handle_breaks(&event, moves) {
+        if handle_breaks(&event ) {
             breaking = true;
             break;
         }
@@ -106,7 +106,7 @@ pub(crate) fn handle_moves(event: &Event, moves: &mut Vec<String>) {
         },
 
 
-        WindowEvent::Key(Key::Back, Action::Press, modifiers) => {
+        WindowEvent::Key(Key::Back, Action::Press, _) => {
             if moves.len() > 0 {
                 moves.pop();
             }
@@ -116,7 +116,7 @@ pub(crate) fn handle_moves(event: &Event, moves: &mut Vec<String>) {
     }
 }
 
-pub(crate) fn handle_breaks(event: &Event, moves: &mut Vec<String>) -> bool {
+pub(crate) fn handle_breaks(event: &Event) -> bool {
     match event.value {
         WindowEvent::Key(Key::Escape, Action::Press, _) => {
             return true;
