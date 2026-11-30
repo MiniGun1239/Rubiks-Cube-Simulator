@@ -1,6 +1,7 @@
 use crate::app::{camera, cube, events, text};
 use kiss3d::camera::Camera3d;
 use kiss3d::prelude::{Light, OrbitCamera3d, SceneNode3d, Vec3, Window};
+use crate::app::cube::CubeGrid3;
 
 pub(crate) async fn get_window() -> Window {
     Window::new("3x3 Cube").await
@@ -44,8 +45,7 @@ pub(crate) async fn start_loop() {
 
     let mut camera: OrbitCamera3d = camera::get();
 
-    let mut cube: SceneNode3d = cube::get(&mut scene);
-    let mut colored_cube = cube::color_cube(&mut cube);
+    let mut cube: CubeGrid3 = cube::make_27(&mut scene);
 
     let window_width = window.width();
     let window_height = window.height();
