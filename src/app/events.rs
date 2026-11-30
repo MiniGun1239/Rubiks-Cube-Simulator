@@ -108,7 +108,7 @@ pub(crate) fn handle_moves(event: &Event, moves: &mut Vec<String>) {
 
         WindowEvent::Key(Key::Back, Action::Press, _) => {
             if moves.len() > 0 {
-                moves.pop();
+                println!("Undo-ing {:?}", moves.pop());
             }
         }
 
