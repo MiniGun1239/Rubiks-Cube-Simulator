@@ -1,5 +1,12 @@
-use kiss3d::event::{Action, Event, Key, Modifiers, WindowEvent};
+use kiss3d::event::{
+    Action,
+    Event,
+    Key,
+    Modifiers,
+    WindowEvent
+};
 use kiss3d::prelude::Window;
+
 
 pub(crate) fn check (
     window: &mut Window,

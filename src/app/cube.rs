@@ -1,6 +1,15 @@
-use kiss3d::color::{BLACK, BLUE, GREEN, ORANGE_RED, RED, WHITE, YELLOW};
+use kiss3d::color::{
+    BLACK,
+    BLUE,
+    GREEN,
+    ORANGE_RED,
+    RED,
+    WHITE,
+    YELLOW
+};
 use kiss3d::glamx::Vec3;
 use kiss3d::prelude::SceneNode3d;
+
 
 pub(crate) struct Cubert {
     pub(crate) node: SceneNode3d,
