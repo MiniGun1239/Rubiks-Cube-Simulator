@@ -9,20 +9,7 @@ use kiss3d::color::{
 };
 use kiss3d::glamx::Vec3;
 use kiss3d::prelude::SceneNode3d;
-
-
-pub(crate) struct Cubert {
-    pub(crate) node: SceneNode3d,
-    pub(crate) grid_position: [i32; 3],
-}
-
-pub(crate) struct CubeGrid3 {
-    pub(crate) cuberts: Vec<Cubert>
-}
-
-const CUBERT_SIZE: f32 = 0.94;
-const STEP: f32 = 1.0;
-const STICKER_THICKER: f32 = 0.015;
+use crate::app::cube::{CubeGrid3, Cubert, CUBERT_SIZE, STICKER_THICKER, STEP};
 
 
 pub(crate) fn make_27(scene: &mut SceneNode3d) -> CubeGrid3 {
@@ -93,3 +80,9 @@ pub(crate) fn make_27(scene: &mut SceneNode3d) -> CubeGrid3 {
 
     CubeGrid3 { cuberts }
 }
+
+
+pub(crate) fn move_side(cube: SceneNode3d) {
+    todo!()
+}
+

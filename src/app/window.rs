@@ -46,7 +46,7 @@ pub(crate) async fn start_loop() {
 
     let mut camera: OrbitCamera3d = camera::get();
 
-    let mut full_cube: CubeGrid3 = cube::make_27(&mut scene);
+    let mut full_cube: CubeGrid3 = cube::make::make_27(&mut scene);
 
     let window_width = window.width();
     let window_height = window.height();
