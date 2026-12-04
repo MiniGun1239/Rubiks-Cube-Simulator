@@ -4,13 +4,13 @@ pub(crate) mod cube;
 pub(crate) mod events;
 pub(crate) mod camera;
 pub(crate) mod moves;
-pub mod scene;
+pub(crate) mod scene;
 
 // ---
 
+use crate::app::cube::CubeGrid;
 use kiss3d::camera::{Camera3d, OrbitCamera3d};
 use kiss3d::prelude::{SceneNode3d, Window};
-use crate::app::cube::CubeGrid;
 
 /// Just the loop, nothing special
 ///

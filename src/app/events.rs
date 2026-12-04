@@ -3,7 +3,7 @@ use kiss3d::event::{
     Event,
     Key,
     Modifiers,
-    WindowEvent
+    WindowEvent,
 };
 use kiss3d::prelude::Window;
 

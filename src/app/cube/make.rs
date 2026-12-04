@@ -1,3 +1,4 @@
+use crate::app::cube::{CUBERT_SIZE, CubeGrid, Cubert, STEP, STICKER_THICKER};
 use kiss3d::color::{
     BLACK,
     BLUE,
@@ -5,11 +6,10 @@ use kiss3d::color::{
     ORANGE_RED,
     RED,
     WHITE,
-    YELLOW
+    YELLOW,
 };
 use kiss3d::glamx::Vec3;
 use kiss3d::prelude::SceneNode3d;
-use crate::app::cube::{CubeGrid, Cubert, CUBERT_SIZE, STICKER_THICKER, STEP};
 
 
 pub(crate) fn make_3x3x3(scene: &mut SceneNode3d) -> CubeGrid {
