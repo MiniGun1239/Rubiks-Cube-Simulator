@@ -1,4 +1,4 @@
-use crate::app::window::start_loop;
+use crate::app::start_loop;
 
 pub mod app;
 
@@ -6,3 +6,4 @@ pub mod app;
 async fn main() {
     start_loop().await;
 }
+
