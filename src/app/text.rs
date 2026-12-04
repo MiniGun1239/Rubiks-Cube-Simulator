@@ -20,7 +20,7 @@ pub(crate) fn render_notation(
     let (start_x, start_y, font_size, line_height): (f32, f32, f32, f32) = prep();
 
     for (i, line) in moves.iter().enumerate() {
-        let y = start_y + (i as f32 * line_height);
+        let y = START_Y + (i as f32 * LINE_HEIGHT);
         window.draw_text(
             line,
             Vec2::new(start_x, y),
