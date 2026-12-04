@@ -23,8 +23,8 @@ pub(crate) fn render_notation(
         let y = START_Y + (i as f32 * LINE_HEIGHT);
         window.draw_text(
             line,
-            Vec2::new(start_x, y),
-            font_size,
+            Vec2::new(START_X, y),
+            FONT_SIZE,
             &Arc::new(get_font()),
             WHITE
         );
