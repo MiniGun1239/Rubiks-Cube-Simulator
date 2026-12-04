@@ -8,6 +8,7 @@ use kiss3d::event::{
 use kiss3d::prelude::Window;
 
 
+/// Calls both event checks
 pub(crate) fn check (
     window: &mut Window,
     moves: &mut Vec<String>
@@ -25,6 +26,7 @@ pub(crate) fn check (
     breaking
 }
 
+/// Checks keyboard inputs for any moves
 pub(crate) fn handle_moves(event: &Event, moves: &mut Vec<String>) {
     match event.value {
         WindowEvent::Key(Key::R, Action::Press, modifiers) => {
@@ -123,6 +125,7 @@ pub(crate) fn handle_moves(event: &Event, moves: &mut Vec<String>) {
     }
 }
 
+/// Checks keyboard inputs for breaks
 pub(crate) fn handle_breaks(event: &Event) -> bool {
     match event.value {
         WindowEvent::Key(Key::Escape, Action::Press, _) => {

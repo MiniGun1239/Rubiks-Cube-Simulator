@@ -11,12 +11,17 @@ const START_Y: f32 = 16.0;
 const FONT_SIZE: f32 = 24.0;
 const LINE_HEIGHT: f32 = 28.0;
 
+
+// Gets the font
+// ...duh its self-explanatory bru
 pub(crate) fn get_font() -> Font {
     let _font_ttf = include_bytes!("../../assets/fonts/JetBrainsMono-Bold.ttf");
 
     Font::from_bytes(_font_ttf).expect("Font loading error")
 }
 
+// Displays the text VERTICALLY, down the screen
+// ...cant handle overflow yet
 pub(crate) fn render_notation(
     window: &mut Window,
     moves: &mut Vec<String>
@@ -37,6 +42,12 @@ pub(crate) fn render_notation(
     }
 }
 
+/// Groups the latest back to back moves meaning,
+/// if moves = [.., R, R], moves will be modified to [.., R2]
+///
+/// AND, if the back to back moves are doubled up already,
+/// it will cancel them out (4 turns = return to original position), meaning,
+/// if moves = [.., R2, R2], moves will be modified to [..]
 pub(crate) fn handle_multiple_moves(
     moves: &mut Vec<String>
 ) {
