@@ -59,13 +59,3 @@ pub(crate) fn handle_multiple_moves(
     }
 }
 
-/// (start_x, start_y, font_size, line_height)
-fn prep() -> (f32, f32, f32, f32) {
-    let start_x: f32 = 16.0;
-    let start_y: f32 = 16.0;
-    let font_size:f32 = 24.0;
-    let line_height: f32 = 28.0;
-
-    (start_x, start_y, font_size, line_height)
-}
-
