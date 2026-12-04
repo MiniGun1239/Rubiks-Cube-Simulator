@@ -23,8 +23,6 @@ pub(crate) async fn main_loop(
     scene: &mut SceneNode3d,
     camera: &mut OrbitCamera3d
 ) {
-    let mut moves: Vec<String> = Vec::new();
-
     while window.render_3d(scene, camera).await {
         let breaking: bool;
 
