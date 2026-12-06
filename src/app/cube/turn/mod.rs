@@ -1,7 +1,7 @@
 use kiss3d::glamx::Vec3;
 
-pub mod active;
-pub mod smooth;
+pub(crate) mod active;
+pub(crate) mod rotate;
 
 pub(crate) const SPEED: f32 = 10.0;
 
