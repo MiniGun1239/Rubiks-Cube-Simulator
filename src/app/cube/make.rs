@@ -81,8 +81,3 @@ pub(crate) fn make_3x3x3(scene: &mut SceneNode3d) -> CubeGrid {
     CubeGrid { cuberts }
 }
 
-
-pub(crate) fn move_side(cube: SceneNode3d) {
-    todo!()
-}
-
