@@ -1,25 +1,12 @@
 use kiss3d::color::WHITE;
 use kiss3d::glamx::Vec2;
 use kiss3d::prelude::{
-    Font,
     Window,
 };
 use std::sync::Arc;
+use crate::app::text::{get_font, FONT_SIZE, LINE_HEIGHT, START_X, START_Y};
 
-const START_X: f32 = 16.0;
-const START_Y: f32 = 16.0;
-const FONT_SIZE: f32 = 24.0;
-const LINE_HEIGHT: f32 = 28.0;
-
-
-/// Embeds font and gives it
-pub(crate) fn get_font() -> Font {
-    let _font_ttf = include_bytes!("../../assets/fonts/JetBrainsMono-Bold.ttf");
-
-    Font::from_bytes(_font_ttf).expect("Font loading error")
-}
-
-/// Displays the text VERTICALLY, down the screen
+/// Displays the text VERTICALLY, down the screen  
 /// ...cant handle overflow yet
 ///
 /// Renders `moves` on screen
