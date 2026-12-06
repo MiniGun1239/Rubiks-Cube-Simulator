@@ -12,16 +12,17 @@ const FONT_SIZE: f32 = 24.0;
 const LINE_HEIGHT: f32 = 28.0;
 
 
-// Gets the font
-// ...duh its self-explanatory bru
+/// Embeds font and gives it
 pub(crate) fn get_font() -> Font {
     let _font_ttf = include_bytes!("../../assets/fonts/JetBrainsMono-Bold.ttf");
 
     Font::from_bytes(_font_ttf).expect("Font loading error")
 }
 
-// Displays the text VERTICALLY, down the screen
-// ...cant handle overflow yet
+/// Displays the text VERTICALLY, down the screen
+/// ...cant handle overflow yet
+///
+/// Renders `moves` on screen
 pub(crate) fn render_notation(
     window: &mut Window,
     moves: &mut Vec<String>
