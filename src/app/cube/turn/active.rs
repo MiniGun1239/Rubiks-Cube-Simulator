@@ -1,6 +1,7 @@
 use std::f32::consts::FRAC_PI_2;
 use kiss3d::glamx::Vec3;
-pub(crate) use crate::app::turn::{ActiveMove3, AxisIndex, Direction, Layer3, SPEED};
+use crate::app::cube::turn::{ActiveMove3, AxisIndex, Direction, Layer3, SPEED};
+
 
 impl ActiveMove3 {
     pub(crate) fn from_notation(notation: &str) -> Option<Self> {
