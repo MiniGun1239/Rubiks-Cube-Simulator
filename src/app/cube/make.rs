@@ -71,7 +71,7 @@ pub(crate) fn make_3x3x3(scene: &mut SceneNode3d) -> CubeGrid {
                 }
 
                 cuberts.push(Cubert {
-                    nobe: cubert_nobert,
+                    nobert: cubert_nobert,
                     grid_position: [ix, iy, iz]
                 })
             }
