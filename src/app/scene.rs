@@ -1,6 +1,6 @@
 use kiss3d::glamx::Vec3;
 use kiss3d::light::Light;
-use kiss3d::prelude::SceneNode3d;
+use kiss3d::scene::SceneNode3d;
 
 /// Creates scene, and adds a light
 pub(crate) fn get() -> SceneNode3d {
