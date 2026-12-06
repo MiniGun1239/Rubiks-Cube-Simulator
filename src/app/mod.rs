@@ -14,7 +14,7 @@ use kiss3d::prelude::{SceneNode3d, Window};
 /// Just the loop, nothing special
 ///
 /// Loops through (currently):
-/// - Locks the camera (hopefully)
+/// - Locks the camera (badly)
 /// - renders the moves done
 /// - handles multiple moves
 pub(crate) async fn main_loop(
