@@ -28,9 +28,9 @@ pub(crate) async fn main_loop(
 
         camera.look_at(camera.eye(), camera::PIVOT);
 
-        text::render_notation(window, moves);
+        text::text::render_notation(window, moves);
         breaking = events::check(window, moves);
-        text::handle_multiple_moves(moves);
+        text::text::handle_multiple_moves(moves);
 
         if breaking {
             break;
@@ -52,6 +52,11 @@ pub(crate) async fn start_loop() {
     let window_height = window.height();
     println!("{}x{}", window_width, window_height);
 
-    main_loop(&mut window, &mut scene, &mut camera, &mut moves).await;
+    main_loop(
+        &mut window,
+        &mut scene,
+        &mut camera,
+        &mut moves
+    ).await;
 }
 
