@@ -15,15 +15,51 @@ pub(crate) enum Side {
     M, E, S,
 }
 
+impl Side {
+    pub(crate) fn as_str(&self) -> &str {
+        match self {
+            Side::R => "R", Side::L => "L",
+            Side::U => "U", Side::D => "D",
+            Side::F => "F", Side::B => "B",
+
+            Side::Rw => "Rw", Side::Lw => "Lw",
+            Side::Uw => "Uw", Side::Dw => "Dw",
+            Side::Fw => "Fw", Side::Bw => "Bw",
+
+            Side::M => "M", Side::E => "E", Side::S => "S"
+        }
+    }
+}
+
 pub(crate) enum MoveType {
-    One,
+    Clockwise,
     Double,
-    Reverse,
+    CClockwise,
+}
+
+impl MoveType {
+    pub(crate) fn to_notation_modifier(&self) -> &str {
+        match self {
+            MoveType::Clockwise => "",
+            MoveType::Double => "2",
+            MoveType::CClockwise => "'"
+        }
+    }
 }
 
 pub(crate) struct Notation {
     pub(crate) side: Side,
-    pub(crate) clockwise: Direction,
+    pub(crate) direction: Direction,
     pub(crate) move_type: MoveType,
+}
+
+impl Notation {
+    pub(crate) fn to_string(&self) -> String {
+        let mut output: String = String::new();
+        output.push_str(self.side.as_str());
+        output.push_str(self.move_type.to_notation_modifier());
+
+        output
+    }
 }
 
