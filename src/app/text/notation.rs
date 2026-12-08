@@ -73,3 +73,19 @@ impl Notation {
     }
 }
 
+#[cfg(test)]
+pub(crate) mod tests {
+    use super::*;
+
+    #[test]
+    fn notation_to_string() {
+        let notation: Notation = Notation::new(
+            Side::R, Direction::Clockwise, MoveType::Clockwise
+        );
+
+        println!("{}", notation.to_string());
+
+        assert_eq!(notation.to_string(), "R".to_owned());
+    }
+}
+
