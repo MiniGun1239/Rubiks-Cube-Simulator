@@ -38,7 +38,7 @@ const STICKER_THICKER: f32 = 0.015;
 
 #[cfg(test)]
 mod tests {
-    use kiss3d::prelude::SceneNode3d;
+    use kiss3d::scene::SceneNode3d;
     use crate::app::{cube, scene};
     use crate::app::cube::CubeGrid;
 
