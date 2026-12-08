@@ -50,7 +50,8 @@ pub(crate) async fn start_loop() {
 
     let window_width = window.width();
     let window_height = window.height();
-    println!("{}x{}", window_width, window_height);
+
+    println!("Window Size: {}x{}", window_width, window_height);
 
     main_loop(
         &mut window,
