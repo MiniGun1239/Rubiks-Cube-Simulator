@@ -78,14 +78,30 @@ pub(crate) mod tests {
     use super::*;
 
     #[test]
-    fn notation_to_string() {
+    fn notation_to_string_clockwise() {
         let notation: Notation = Notation::new(
             Side::R, Direction::Clockwise, MoveType::Clockwise
         );
 
-        println!("{}", notation.to_string());
-
         assert_eq!(notation.to_string(), "R".to_owned());
+    }
+
+    #[test]
+    fn notation_to_string_counter_clockwise() {
+        let notation: Notation = Notation::new(
+            Side::R, Direction::CounterClockwise, MoveType::CClockwise
+        );
+
+        assert_eq!(notation.to_string(), "R'".to_owned());
+    }
+
+    #[test]
+    fn notation_to_string_counter_double() {
+        let notation: Notation = Notation::new(
+            Side::R, Direction::Clockwise, MoveType::Double
+        );
+
+        assert_eq!(notation.to_string(), "R2".to_owned());
     }
 }
 
