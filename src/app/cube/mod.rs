@@ -24,3 +24,19 @@ pub(crate) const STEP: f32 = 1.0;
 /// Sticker offset
 const STICKER_THICKER: f32 = 0.015;
 
+
+#[cfg(test)]
+mod tests {
+    use kiss3d::prelude::SceneNode3d;
+    use crate::app::{cube, scene};
+    use crate::app::cube::CubeGrid;
+
+    #[test]
+    fn get_cuberts_details() {
+        let mut scene: SceneNode3d = scene::get();
+        let cube: CubeGrid = cube::make::make_3x3x3(&mut scene);
+
+        cube.get_cuberts_position()
+    }
+}
+
