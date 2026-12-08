@@ -1,5 +1,3 @@
-use crate::app::cube::turn::Direction;
-
 pub(crate) enum Side {
     // Main Moves
     R, L,
@@ -49,18 +47,16 @@ impl MoveType {
 
 pub(crate) struct Notation {
     pub(crate) side: Side,
-    pub(crate) direction: Direction,
     pub(crate) move_type: MoveType,
 }
 
 impl Notation {
     pub(crate) fn new(
         side: Side,
-        direction: Direction,
         move_type: MoveType
     ) -> Self {
         Self {
-            side, direction, move_type
+            side, move_type
         }
     }
 
@@ -80,7 +76,7 @@ pub(crate) mod tests {
     #[test]
     fn notation_to_string_clockwise() {
         let notation: Notation = Notation::new(
-            Side::R, Direction::Clockwise, MoveType::Clockwise
+            Side::R, MoveType::Clockwise
         );
 
         assert_eq!(notation.to_string(), "R".to_owned());
@@ -89,7 +85,7 @@ pub(crate) mod tests {
     #[test]
     fn notation_to_string_counter_clockwise() {
         let notation: Notation = Notation::new(
-            Side::R, Direction::CounterClockwise, MoveType::CClockwise
+            Side::R, MoveType::CClockwise
         );
 
         assert_eq!(notation.to_string(), "R'".to_owned());
@@ -98,7 +94,7 @@ pub(crate) mod tests {
     #[test]
     fn notation_to_string_counter_double() {
         let notation: Notation = Notation::new(
-            Side::R, Direction::Clockwise, MoveType::Double
+            Side::R, MoveType::Double
         );
 
         assert_eq!(notation.to_string(), "R2".to_owned());
