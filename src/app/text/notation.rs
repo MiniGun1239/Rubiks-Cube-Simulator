@@ -54,6 +54,16 @@ pub(crate) struct Notation {
 }
 
 impl Notation {
+    pub(crate) fn new(
+        side: Side,
+        direction: Direction,
+        move_type: MoveType
+    ) -> Self {
+        Self {
+            side, direction, move_type
+        }
+    }
+
     pub(crate) fn to_string(&self) -> String {
         let mut output: String = String::new();
         output.push_str(self.side.as_str());
