@@ -99,5 +99,23 @@ pub(crate) mod tests {
 
         assert_eq!(notation.to_string(), "R2".to_owned());
     }
+
+    #[test]
+    fn notation_to_string_wide_double() {
+        let notation: Notation = Notation::new(
+            Side::Rw, MoveType::Double
+        );
+
+        assert_eq!(notation.to_string(), "Rw2".to_owned());
+    }
+
+    #[test]
+    fn notation_to_string_wide_counter_clockwise() {
+        let notation: Notation = Notation::new(
+            Side::Rw, MoveType::CClockwise
+        );
+
+        assert_eq!(notation.to_string(), "Rw'".to_owned());
+    }
 }
 
