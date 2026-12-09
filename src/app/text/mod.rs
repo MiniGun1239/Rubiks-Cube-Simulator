@@ -1,4 +1,4 @@
-pub(crate) mod text;
+pub(crate) mod moves;
 pub mod notation;
 // ---
 

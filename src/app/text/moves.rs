@@ -1,10 +1,10 @@
 use kiss3d::color::WHITE;
 use kiss3d::glamx::Vec2;
-use kiss3d::prelude::{
-    Window,
-};
+use kiss3d::prelude::{Font, Window};
 use std::sync::Arc;
 use crate::app::text::{get_font, FONT_SIZE, LINE_HEIGHT, START_X, START_Y};
+
+
 
 /// Displays the text VERTICALLY, down the screen  
 /// ...cant handle overflow yet
@@ -12,7 +12,9 @@ use crate::app::text::{get_font, FONT_SIZE, LINE_HEIGHT, START_X, START_Y};
 /// Renders `moves` on screen
 pub(crate) fn render_notation(
     window: &mut Window,
-    moves: &mut Vec<String>
+    font: &Arc<Font>,
+    moves: &mut Vec<String>,
+    all_moves: &mut Vec<String>,
 ) {
     for (i, line) in moves.iter().enumerate() {
         let y = START_Y + (i as f32 * LINE_HEIGHT);
@@ -20,7 +22,7 @@ pub(crate) fn render_notation(
             line,
             Vec2::new(START_X, y),
             FONT_SIZE,
-            &Arc::new(get_font()),
+            font,
             WHITE
         );
 
