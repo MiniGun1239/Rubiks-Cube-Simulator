@@ -29,6 +29,8 @@ pub(crate) async fn main_loop(
     
     moves: &mut Vec<String>,
     all_moves: &mut Vec<String>,
+
+    cube: &mut CubeGrid
 ) {
     while window.render_3d(scene, camera).await {
         let breaking: bool;
@@ -43,7 +45,8 @@ pub(crate) async fn main_loop(
         breaking = events::check(
             window,
             moves,
-            all_moves
+            all_moves,
+            cube
         );
         
         text::moves::handle_multiple_moves(moves);
@@ -78,7 +81,9 @@ pub(crate) async fn start_loop() {
         font,
         
         &mut moves,
-        &mut all_moves
+        &mut all_moves,
+
+        &mut cube_3x3
     ).await;
 }
 

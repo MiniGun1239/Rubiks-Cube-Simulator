@@ -6,13 +6,17 @@ use kiss3d::event::{
     WindowEvent,
 };
 use kiss3d::prelude::Window;
-
+use crate::app::cube;
+use crate::app::cube::CubeGrid;
+use crate::app::cube::turn::ActiveMove3;
 
 /// Calls both event checks
 pub(crate) fn check (
     window: &mut Window,
     moves: &mut Vec<String>,
     all_moves: &mut Vec<String>,
+
+    cube_grid: &mut CubeGrid
 ) -> bool {
     let mut breaking: bool = false;
     for event in window.events().iter() {
@@ -21,6 +25,8 @@ pub(crate) fn check (
             &event,
             moves,
             all_moves,
+
+            cube_grid,
         );
         if handle_breaks(&event) {
             breaking = true;
@@ -35,7 +41,9 @@ pub(crate) fn check (
 fn handle_moves(
     event: &Event,
     moves: &mut Vec<String>,
-    all_moves: &mut Vec<String>
+    all_moves: &mut Vec<String>,
+
+    cube: &mut CubeGrid
 ) {
     let mut events: Vec<&str> = Vec::new();
 
@@ -43,7 +51,13 @@ fn handle_moves(
         WindowEvent::Key(Key::R, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Right CounterClockwise");
-                events.push("R'")
+                events.push("R'");
+
+                let mut active_move: ActiveMove3 = ActiveMove3::from_notation("R'").unwrap();
+
+                cube::turn::rotate::step_smoothly(
+                    cube, &mut active_move, 1.0/30.0,
+                );
             } else {
                 println!("Right Clockwise");
                 events.push("R");
