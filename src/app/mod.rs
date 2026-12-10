@@ -38,8 +38,7 @@ pub(crate) async fn main_loop(
         text::moves::render_notation(
             window,
             &font,
-            moves,
-            all_moves
+            moves
         );
         breaking = events::check(
             window,

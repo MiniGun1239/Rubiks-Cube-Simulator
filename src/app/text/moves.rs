@@ -14,7 +14,6 @@ pub(crate) fn render_notation(
     window: &mut Window,
     font: &Arc<Font>,
     moves: &mut Vec<String>,
-    all_moves: &mut Vec<String>,
 ) {
     for (i, line) in moves.iter().enumerate() {
         let y = START_Y + (i as f32 * LINE_HEIGHT);

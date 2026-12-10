@@ -17,8 +17,12 @@ pub(crate) fn check (
     let mut breaking: bool = false;
     for event in window.events().iter() {
         breaking = false;
-        handle_moves(&event, moves);
-        if handle_breaks(&event ) {
+        handle_moves(
+            &event,
+            moves,
+            all_moves,
+        );
+        if handle_breaks(&event) {
             breaking = true;
             break;
         }
@@ -28,61 +32,67 @@ pub(crate) fn check (
 }
 
 /// Checks keyboard inputs for any moves
-fn handle_moves(event: &Event, moves: &mut Vec<String>) {
+fn handle_moves(
+    event: &Event,
+    moves: &mut Vec<String>,
+    all_moves: &mut Vec<String>
+) {
+    let mut events: Vec<&str> = Vec::new();
+
     match event.value {
         WindowEvent::Key(Key::R, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Right CounterClockwise");
-                moves.push("R'".to_string());
+                events.push("R'")
             } else {
                 println!("Right Clockwise");
-                moves.push("R".to_string());
+                events.push("R");
             }
         },
         WindowEvent::Key(Key::U, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Up CounterClockwise");
-                moves.push("U'".to_string());
+                events.push("U'");
             } else {
                 println!("Up Clockwise");
-                moves.push("U".to_string());
+                events.push("U");
             }
         },
         WindowEvent::Key(Key::F, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Front CounterClockwise");
-                moves.push("F'".to_string());
+                events.push("F'");
             } else {
                 println!("Front Clockwise");
-                moves.push("F".to_string());
+                events.push("F");
             }
         },
 
         WindowEvent::Key(Key::L, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Left CounterClockwise");
-                moves.push("L'".to_string());
+                events.push("L'");
             } else {
                 println!("Left Clockwise");
-                moves.push("L".to_string());
+                events.push("L");
             }
         },
         WindowEvent::Key(Key::D, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Down CounterClockwise");
-                moves.push("D'".to_string());
+                events.push("D'");
             } else {
                 println!("Down Clockwise");
-                moves.push("D".to_string());
+                events.push("D");
             }
         },
         WindowEvent::Key(Key::B, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Back CounterClockwise");
-                moves.push("B'".to_string());
+                events.push("B'");
             } else {
                 println!("Back Clockwise");
-                moves.push("B".to_string());
+                events.push("B");
             }
         },
 
@@ -90,32 +100,41 @@ fn handle_moves(event: &Event, moves: &mut Vec<String>) {
         WindowEvent::Key(Key::M, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Middle Slice Follow R");
-                moves.push("M'".to_string());
+                events.push("M'");
             } else {
                 println!("Middle Slice Follow L");
-                moves.push("M".to_string());
+                events.push("M");
             }
         },
         WindowEvent::Key(Key::E, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Equator Slice Follow U");
-                moves.push("E'".to_string());
+                events.push("E'");
             } else {
                 println!("Equator Slice Follow D");
-                moves.push("E".to_string());
+                events.push("E");
             }
         },
         WindowEvent::Key(Key::S, Action::Press, modifiers) => {
             if modifiers.contains(Modifiers::Shift) {
                 println!("Standing Slice Follow B");
-                moves.push("S'".to_string());
+                events.push("S'");
             } else {
                 println!("Standing Slice Follow F");
-                moves.push("S".to_string());
+                events.push("S");
             }
         },
 
+        _ => {}
+    }
 
+    push_move(
+        moves,
+        all_moves,
+        events
+    );
+
+    match event.value {
         WindowEvent::Key(Key::Back, Action::Press, _) => {
             if moves.len() > 0 {
                 println!("Undo-ing {}", moves.pop().unwrap());
@@ -136,5 +155,17 @@ fn handle_breaks(event: &Event) -> bool {
         _ => {}
     }
     false
+}
+
+/// Pushes the move to both the vectors
+fn push_move(
+    moves: &mut Vec<String>,
+    all_moves: &mut Vec<String>,
+    strings: Vec<&str>,
+) {
+    for string in strings {
+        moves.push(string.to_string());
+        all_moves.push(string.to_string());
+    }
 }
 
